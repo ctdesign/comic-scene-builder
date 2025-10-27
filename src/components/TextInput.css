@@ -1,0 +1,84 @@
+.text-input-container {
+  background: #2a2a2a;
+  padding: 20px;
+  border-bottom: 2px solid #444;
+}
+
+.text-input-header h2 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.text-input-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.text-input-box textarea {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #444;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.text-input-box textarea:focus {
+  outline: none;
+  border-color: #4A90E2;
+}
+
+.generate-btn {
+  padding: 12px 24px;
+  background: #4A90E2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.generate-btn:hover {
+  background: #357ABD;
+}
+
+.examples {
+  margin-top: 15px;
+}
+
+.examples h3 {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.example-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.example-btn {
+  padding: 10px 15px;
+  background: #1a1a1a;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.example-btn:hover {
+  background: #333;
+  border-color: #4A90E2;
+  color: #fff;
+}
