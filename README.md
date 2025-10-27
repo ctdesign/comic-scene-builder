@@ -1,13 +1,16 @@
 # Comic Scene Builder
 
-An AI-powered prototype for creating comic scenes using text descriptions. Generate low-polygon 3D scenes that you can edit in a 2D plan view and explore in 3D.
+An AI-powered prototype for creating comic scenes using text descriptions. Generate detailed 3D scenes with recognizable characters and objects that you can edit in a 2D plan view and explore in 3D.
 
 ## Features
 
 - **AI-Powered Scene Generation**: Describe your scene in natural language and watch it come to life
+- **Detailed Character Models**: Characters with recognizable body parts (head, torso, arms, legs, hands, feet, facial features)
+- **Character Posing**: 7 different poses - standing, walking, running, sitting, pointing, fighting, crouching
+- **Distinctive Object Geometry**: Each object type has its own unique 3D model (tables, chairs, cars, buildings, etc.)
 - **2D Plan View**: Top-down view for precise placement and editing
 - **3D Walkthrough**: Immersive 3D view with first-person controls
-- **Full Editing Controls**: Position, rotation, scale, and color customization
+- **Full Editing Controls**: Position, rotation, scale, color, and pose customization
 - **Interactive Controls**: Borrowed from professional 3D modeling tools
 
 ## Controls
@@ -28,6 +31,7 @@ An AI-powered prototype for creating comic scenes using text descriptions. Gener
 - **Select**: Click any element in either view
 - **Transform**: Use the toolbar to adjust Position, Rotation, Scale
 - **Color**: Choose any color with the color picker
+- **Pose** (characters only): Select from 7 different poses
 - **Duplicate**: Create copies of selected elements
 - **Delete**: Remove elements or clear the entire scene
 
@@ -35,9 +39,12 @@ An AI-powered prototype for creating comic scenes using text descriptions. Gener
 
 ### 1. Describe Your Scene
 Type a natural description in the text box, for example:
-- "A hero stands in the center. A villain on the left. A door on the right."
-- "A man and a woman sit at a table. A window behind them."
-- "Three characters in an alley with trash cans and a car."
+- "A hero standing in the center. A villain crouching on the left. A door on the right."
+- "A man and a woman sitting at a table. A window behind them."
+- "A hero fighting a villain. A child running away. A car in the back."
+- "A person walking with a tree on the left and a building on the right."
+
+You can specify poses in your description: standing, walking, running, sitting, pointing, fighting, crouching
 
 ### 2. Generate
 Click "Generate Scene" or press Ctrl+Enter
@@ -45,7 +52,8 @@ Click "Generate Scene" or press Ctrl+Enter
 ### 3. Edit
 - Switch between 2D and 3D views using the toggle buttons
 - Click elements to select them
-- Use the toolbar to fine-tune positions, rotations, scales, and colors
+- Use the toolbar to fine-tune positions, rotations, scales, colors, and poses
+- Change character poses using the pose dropdown (standing, walking, running, sitting, pointing, fighting, crouching)
 - Drag elements in 2D view for quick repositioning
 
 ### 4. Navigate
@@ -54,17 +62,29 @@ Click "Generate Scene" or press Ctrl+Enter
 
 ## Supported Elements
 
-### Characters
+### Characters (with detailed body models and posing)
 - person, man, woman, child, hero, villain
+- **Poses**: standing, walking, running, sitting, pointing, fighting, crouching
+- **Features**: Head with eyes and nose, torso, articulated arms and legs, hands and feet
 
-### Furniture
-- table, chair, desk, bed, couch
+### Furniture (with distinctive 3D models)
+- **table**: Four-legged table with detailed tabletop
+- **chair**: Chair with backrest and seat
+- **desk**: Desk with drawer and handle
+- **bed**: Bed with mattress, pillow, and headboard
+- **couch**: Couch with armrests and cushions
 
 ### Architecture
-- door, window, wall
+- **door**: Door with panels and doorknob
+- **window**: Window with four glass panes and frame
+- **wall**: Solid wall structure
 
-### Props
-- box, crate, barrel, tree, car, building
+### Props (with unique geometries)
+- **box/crate**: Wooden crate with plank details
+- **barrel**: Cylindrical barrel with metal bands
+- **tree**: Tree with trunk and layered foliage
+- **car**: Car with body, cabin, windows, and wheels
+- **building**: Multi-story building with windows and roof
 
 ## Installation & Running
 

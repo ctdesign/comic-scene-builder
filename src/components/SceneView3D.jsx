@@ -1,38 +1,18 @@
 import React, { useRef, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useScene } from '../store/SceneContext';
+import CharacterModel from './models/CharacterModel';
+import ObjectModel from './models/ObjectModel';
 import './SceneView3D.css';
 import * as THREE from 'three';
 
-// Scene element component
+// Scene element component - routes to appropriate model
 function SceneElement({ element, isSelected, onSelect }) {
-  const meshRef = useRef();
-
-  return (
-    <mesh
-      ref={meshRef}
-      position={element.position}
-      rotation={element.rotation}
-      scale={element.scale}
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelect(element.id);
-      }}
-    >
-      <boxGeometry args={[1, 1, 1]} />
-      <meshStandardMaterial
-        color={element.color}
-        emissive={isSelected ? '#4A90E2' : '#000000'}
-        emissiveIntensity={isSelected ? 0.3 : 0}
-      />
-      {isSelected && (
-        <lineSegments>
-          <edgesGeometry attach="geometry" args={[new THREE.BoxGeometry(1, 1, 1)]} />
-          <lineBasicMaterial attach="material" color="#4A90E2" linewidth={2} />
-        </lineSegments>
-      )}
-    </mesh>
-  );
+  if (element.category === 'character') {
+    return <CharacterModel element={element} isSelected={isSelected} onSelect={onSelect} />;
+  } else {
+    return <ObjectModel element={element} isSelected={isSelected} onSelect={onSelect} />;
+  }
 }
 
 // Ground grid component

@@ -58,6 +58,33 @@ const COLORS = {
   grey: '#808080',
 };
 
+const POSES = {
+  standing: 'standing',
+  stands: 'standing',
+  stand: 'standing',
+  walking: 'walking',
+  walks: 'walking',
+  walk: 'walking',
+  running: 'running',
+  runs: 'running',
+  run: 'running',
+  sitting: 'sitting',
+  sits: 'sitting',
+  sit: 'sitting',
+  seated: 'sitting',
+  pointing: 'pointing',
+  points: 'pointing',
+  point: 'pointing',
+  fighting: 'fighting',
+  fights: 'fighting',
+  fight: 'fighting',
+  attacking: 'fighting',
+  crouching: 'crouching',
+  crouches: 'crouching',
+  crouch: 'crouching',
+  hiding: 'crouching',
+};
+
 export function parseSceneDescription(description) {
   const elements = [];
   let elementId = 1;
@@ -116,6 +143,16 @@ export function parseSceneDescription(description) {
             }
           });
 
+          // Check for pose keywords (only for characters)
+          let pose = 'standing';
+          if (template.type === 'character') {
+            Object.keys(POSES).forEach(poseKey => {
+              if (sentence.includes(poseKey)) {
+                pose = POSES[poseKey];
+              }
+            });
+          }
+
           // Add some variation if multiple of same type
           const offset = matchIndex * 1.5;
 
@@ -127,6 +164,7 @@ export function parseSceneDescription(description) {
             rotation: [0, 0, 0],
             scale: [...template.scale],
             color: color,
+            pose: pose,
           });
         });
 
@@ -153,9 +191,10 @@ export function parseSceneDescription(description) {
 
 // Example usage and suggestions
 export const EXAMPLE_DESCRIPTIONS = [
-  "A hero stands in the center. A villain on the left. A door on the right.",
-  "A man and a woman sit at a table. A window behind them.",
-  "A desk with a chair. A person standing by the door.",
-  "Three characters: a hero in front, a villain on the left, and a child on the right.",
-  "A dark alley scene: two people in the center, trash cans on the sides, a car in the back.",
+  "A hero standing in the center. A villain crouching on the left. A door on the right.",
+  "A man and a woman sitting at a table. A window behind them.",
+  "A desk with a chair. A person pointing by the door.",
+  "A hero fighting a villain. A child running away. A car in the back.",
+  "A person walking with a tree on the left and a building on the right.",
+  "Two characters: one sitting on a couch, another standing by a window.",
 ];

@@ -52,6 +52,10 @@ export default function Toolbar() {
     updateElement(selectedElement.id, { color: value });
   };
 
+  const handlePoseChange = (value) => {
+    updateElement(selectedElement.id, { pose: value });
+  };
+
   return (
     <div className="toolbar">
       <div className="toolbar-header">
@@ -172,6 +176,25 @@ export default function Toolbar() {
           <span className="color-value">{selectedElement.color}</span>
         </div>
       </div>
+
+      {selectedElement.category === 'character' && (
+        <div className="toolbar-section">
+          <h4>Pose</h4>
+          <select
+            value={selectedElement.pose || 'standing'}
+            onChange={(e) => handlePoseChange(e.target.value)}
+            className="pose-select"
+          >
+            <option value="standing">Standing</option>
+            <option value="walking">Walking</option>
+            <option value="running">Running</option>
+            <option value="sitting">Sitting</option>
+            <option value="pointing">Pointing</option>
+            <option value="fighting">Fighting</option>
+            <option value="crouching">Crouching</option>
+          </select>
+        </div>
+      )}
 
       <div className="toolbar-section">
         <h4>Actions</h4>
